@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tours Populares en Paracas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 430px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Header con título */
+        .header {
+            background: linear-gradient(135deg, #f5d798 0%, #f0c87d 100%);
+            border: 3px solid #5ba3d6;
+            border-radius: 15px;
+            margin: 15px;
+            padding: 25px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 26px;
+            font-style: italic;
+            color: #5ba3d6;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* Sección de búsqueda */
+        .search-section {
+            padding: 0 15px;
+            margin-top: 20px;
+        }
+
+        .search-input-wrapper {
+            background: linear-gradient(90deg, #e8f4f8 0%, rgba(232, 244, 248, 0.3) 100%);
+            border-radius: 25px;
+            padding: 12px 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-input-wrapper input {
+            border: none;
+            background: transparent;
+            outline: none;
+            flex: 1;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .search-input-wrapper input::placeholder {
+            color: #a0c4d4;
+            font-style: italic;
+        }
+
+        /* Sección ¿Por qué elegirnos? */
+        .why-section {
+            padding: 0 15px;
+            margin-bottom: 20px;
+        }
+
+        .why-title {
+            background: linear-gradient(90deg, #7dc4e8 0%, rgba(125, 196, 232, 0.2) 100%);
+            padding: 10px 20px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+        }
+
+        .why-title h3 {
+            font-size: 16px;
+            font-style: italic;
+            color: #4a8fb5;
+            font-weight: 500;
+        }
+
+        /* Iconos de características */
+        .features {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding: 5px 0;
+        }
+
+        .features::-webkit-scrollbar {
+            display: none;
+        }
+
+        .feature-item {
+            min-width: 85px;
+            height: 65px;
+            background: linear-gradient(135deg, rgba(184, 212, 230, 0.3) 0%, rgba(184, 212, 230, 0.15) 100%);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-item i {
+            font-size: 22px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .feature-item span {
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Carrusel de Tours */
+        .tours-carousel {
+            padding: 0 15px 20px;
+            overflow: visible;
+        }
+
+        .carousel-wrapper {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding: 5px 0 15px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .carousel-wrapper::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .carousel-wrapper::-webkit-scrollbar-track {
+            background: #f0f0f0;
+            border-radius: 10px;
+        }
+
+        .carousel-wrapper::-webkit-scrollbar-thumb {
+            background: #d0d0d0;
+            border-radius: 10px;
+        }
+
+        /* Tarjeta de Tour */
+        .tour-card {
+            min-width: 260px;
+            max-width: 260px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .tour-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Imagen del tour */
+        .tour-image {
+            position: relative;
+            height: 280px;
+            overflow: hidden;
+        }
+
+        .tour-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Etiqueta superior */
+        .tour-label {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: linear-gradient(135deg, #f5d798 0%, #f0c87d 100%);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            color: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            z-index: 2;
+        }
+
+        /* Botón de favorito */
+        .favorite-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 35px;
+            height: 35px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+
+        .favorite-btn i {
+            color: white;
+            font-size: 16px;
+        }
+
+        .favorite-btn:hover {
+            background: rgba(0, 0, 0, 0.6);
+            transform: scale(1.1);
+        }
+
+        .favorite-btn.active i {
+            color: #ff6b6b;
+        }
+
+        /* Información del tour */
+        .tour-info {
+            padding: 15px;
+            background: linear-gradient(135deg, rgba(50, 50, 50, 0.85) 0%, rgba(30, 30, 30, 0.9) 100%);
+            position: relative;
+            margin-top: -60px;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .tour-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .tour-details {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .tour-location {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 12px;
+        }
+
+        .tour-location i {
+            font-size: 12px;
+        }
+
+        .tour-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: white;
+        }
+
+        /* Barra de navegación inferior */
+        .bottom-nav {
+            background: linear-gradient(135deg, #f5d798 0%, #f0c87d 100%);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .nav-item:hover {
+            transform: scale(1.1);
+        }
+
+        .nav-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-icon i {
+            font-size: 20px;
+            color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .container {
+                border-radius: 0;
+                margin: -20px;
+            }
+
+            .tour-card {
+                min-width: 240px;
+                max-width: 240px;
+            }
+
+            .tour-image {
+                height: 250px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                max-width: 800px;
+            }
+
+            .carousel-wrapper {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .tour-card {
+                min-width: 230px;
+                max-width: 230px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Tours Populares en Paracas</h1>
+        </div>
+
+        <!-- Búsqueda -->
+        <div class="search-section">
+            <div class="search-input-wrapper">
+                <input type="text" placeholder="Buscar tours...">
+            </div>
+        </div>
+
+        <!-- ¿Por qué elegirnos? -->
+        <div class="why-section">
+            <div class="why-title">
+                <h3>¿Por qué elegirnos?</h3>
+            </div>
+
+            <div class="features">
+                <div class="feature-item">
+                    <i class="fas fa-medal"></i>
+                    <span>Calidad</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Seguro</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-headset"></i>
+                    <span>Soporte</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-star"></i>
+                    <span>Mejor</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Carrusel de Tours -->
+        <div class="tours-carousel">
+            <div class="carousel-wrapper" id="carouselWrapper">
+                <!-- Tour 1: Islas Ballestas -->
+                <div class="tour-card">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=500&h=400&fit=crop" alt="Tour Islas Ballestas">
+                        <div class="tour-label">Preservar Ahora</div>
+                        <div class="favorite-btn" onclick="toggleFavorite(this)">
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                    <div class="tour-info">
+                        <div class="tour-title">Tour Islas Ballestas</div>
+                        <div class="tour-details">
+                            <div class="tour-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Paracas</span>
+                            </div>
+                            <div class="tour-price">$ 15.00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour 2: Reserva Nacional de Paracas -->
+                <div class="tour-card">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1682687220742-aba13b6e50ba?w=500&h=400&fit=crop" alt="Reserva Nacional">
+                        <div class="tour-label">Preservar Ahora</div>
+                        <div class="favorite-btn" onclick="toggleFavorite(this)">
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                    <div class="tour-info">
+                        <div class="tour-title">Reserva Nacional de Paracas</div>
+                        <div class="tour-details">
+                            <div class="tour-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Paracas</span>
+                            </div>
+                            <div class="tour-price">$ 18.00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour 3: Líneas de Nazca -->
+                <div class="tour-card">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1587974928442-77dc3e0dba72?w=500&h=400&fit=crop" alt="Líneas de Nazca">
+                        <div class="tour-label">Preservar Ahora</div>
+                        <div class="favorite-btn" onclick="toggleFavorite(this)">
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                    <div class="tour-info">
+                        <div class="tour-title">Sobrevuelo Líneas de Nazca</div>
+                        <div class="tour-details">
+                            <div class="tour-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Nazca</span>
+                            </div>
+                            <div class="tour-price">$ 90.00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour 4: Catamaran Tour -->
+                <div class="tour-card">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=500&h=400&fit=crop" alt="Catamaran">
+                        <div class="tour-label">Preservar Ahora</div>
+                        <div class="favorite-btn" onclick="toggleFavorite(this)">
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                    <div class="tour-info">
+                        <div class="tour-title">Paseo en Catamarán - Bahía</div>
+                        <div class="tour-details">
+                            <div class="tour-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Paracas</span>
+                            </div>
+                            <div class="tour-price">$ 48.00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour 5: Huacachina -->
+                <div class="tour-card">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1682686580391-615b1f28e5ee?w=500&h=400&fit=crop" alt="Huacachina">
+                        <div class="tour-label">Preservar Ahora</div>
+                        <div class="favorite-btn" onclick="toggleFavorite(this)">
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                    <div class="tour-info">
+                        <div class="tour-title">Oasis de Huacachina + Tubulares</div>
+                        <div class="tour-details">
+                            <div class="tour-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Ica</span>
+                            </div>
+                            <div class="tour-price">$ 100.00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour 6: Cuatrimotos -->
+                <div class="tour-card">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&h=400&fit=crop" alt="Cuatrimotos">
+                        <div class="tour-label">Preservar Ahora</div>
+                        <div class="favorite-btn" onclick="toggleFavorite(this)">
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                    <div class="tour-info">
+                        <div class="tour-title">Aventura en Cuatrimotos - Dunas</div>
+                        <div class="tour-details">
+                            <div class="tour-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Paracas</span>
+                            </div>
+                            <div class="tour-price">$ 60.00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour 7: Parapente -->
+                <div class="tour-card">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1512726694551-28e1a16d8ecb?w=500&h=400&fit=crop" alt="Parapente">
+                        <div class="tour-label">Preservar Ahora</div>
+                        <div class="favorite-btn" onclick="toggleFavorite(this)">
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                    <div class="tour-info">
+                        <div class="tour-title">Parapente Tándem - Costa</div>
+                        <div class="tour-details">
+                            <div class="tour-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Paracas</span>
+                            </div>
+                            <div class="tour-price">$ 100.00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour 8: Sandboard -->
+                <div class="tour-card">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&h=400&fit=crop" alt="Sandboard">
+                        <div class="tour-label">Preservar Ahora</div>
+                        <div class="favorite-btn" onclick="toggleFavorite(this)">
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                    <div class="tour-info">
+                        <div class="tour-title">Sandboard en Dunas</div>
+                        <div class="tour-details">
+                            <div class="tour-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Ica</span>
+                            </div>
+                            <div class="tour-price">$ 55.00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour 9: Kayak -->
+                <div class="tour-card">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1544551763-92f9609a5b3f?w=500&h=400&fit=crop" alt="Kayak">
+                        <div class="tour-label">Preservar Ahora</div>
+                        <div class="favorite-btn" onclick="toggleFavorite(this)">
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                    <div class="tour-info">
+                        <div class="tour-title">Kayak y SUP - Bahía Paracas</div>
+                        <div class="tour-details">
+                            <div class="tour-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Paracas</span>
+                            </div>
+                            <div class="tour-price">$ 45.00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour 10: Acantilados -->
+                <div class="tour-card">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&h=400&fit=crop" alt="Acantilados">
+                        <div class="tour-label">Preservar Ahora</div>
+                        <div class="favorite-btn" onclick="toggleFavorite(this)">
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                    <div class="tour-info">
+                        <div class="tour-title">Ruta Acantilados - Atardecer</div>
+                        <div class="tour-details">
+                            <div class="tour-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Paracas</span>
+                            </div>
+                            <div class="tour-price">$ 27.00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour 11: Islas Ballestas - Paquete -->
+                <div class="tour-card">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=500&h=400&fit=crop" alt="Paquete Ballestas">
+                        <div class="tour-label">Preservar Ahora</div>
+                        <div class="favorite-btn" onclick="toggleFavorite(this)">
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                    <div class="tour-info">
+                        <div class="tour-title">Islas Ballestas - Paquete Full Day</div>
+                        <div class="tour-details">
+                            <div class="tour-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Paracas</span>
+                            </div>
+                            <div class="tour-price">$ 38.00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour 12: Cena en el Desierto -->
+                <div class="tour-card">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1682687220742-aba13b6e50ba?w=500&h=400&fit=crop" alt="Cena Desierto">
+                        <div class="tour-label">Preservar Ahora</div>
+                        <div class="favorite-btn" onclick="toggleFavorite(this)">
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                    <div class="tour-info">
+                        <div class="tour-title">Cena Romántica en el Desierto</div>
+                        <div class="tour-details">
+                            <div class="tour-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Ica</span>
+                            </div>
+                            <div class="tour-price">$ 85.00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour 13: Avistamiento -->
+                <div class="tour-card">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=500&h=400&fit=crop" alt="Avistamiento">
+                        <div class="tour-label">Preservar Ahora</div>
+                        <div class="favorite-btn" onclick="toggleFavorite(this)">
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                    <div class="tour-info">
+                        <div class="tour-title">Avistamiento de Ballenas (Temporada)</div>
+                        <div class="tour-details">
+                            <div class="tour-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Paracas</span>
+                            </div>
+                            <div class="tour-price">$ 80.00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour 14: Buceo -->
+                <div class="tour-card">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1682686580391-615b1f28e5ee?w=500&h=400&fit=crop" alt="Buceo">
+                        <div class="tour-label">Preservar Ahora</div>
+                        <div class="favorite-btn" onclick="toggleFavorite(this)">
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                    <div class="tour-info">
+                        <div class="tour-title">Buceo & Snorkeling en Bahía</div>
+                        <div class="tour-details">
+                            <div class="tour-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Paracas</span>
+                            </div>
+                            <div class="tour-price">$ 140.00</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Barra de navegación inferior -->
+        <div class="bottom-nav">
+            <div class="nav-item">
+                <div class="nav-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+            </div>
+            <div class="nav-item">
+                <div class="nav-icon">
+                    <i class="far fa-calendar-alt"></i>
+                </div>
+            </div>
+            <div class="nav-item">
+                <div class="nav-icon">
+                    <i class="far fa-bookmark"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Función para toggle de favoritos
+        function toggleFavorite(btn) {
+            btn.classList.toggle('active');
+            const icon = btn.querySelector('i');
+            if (btn.classList.contains('active')) {
+                icon.classList.remove('far');
+                icon.classList.add('fas');
+            } else {
+                icon.classList.remove('fas');
+                icon.classList.add('far');
+            }
+        }
+
+        // Scroll suave del carrusel con rueda del mouse
+        const carousel = document.getElementById('carouselWrapper');
+        carousel.addEventListener('wheel', (e) => {
+            if (e.deltaY !== 0) {
+                e.preventDefault();
+                carousel.scrollLeft += e.deltaY;
+            }
+        });
+
+        // Arrastre táctil mejorado
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+
+        carousel.addEventListener('mousedown', (e) => {
+            isDown = true;
+            carousel.style.cursor = 'grabbing';
+            startX = e.pageX - carousel.offsetLeft;
+            scrollLeft = carousel.scrollLeft;
+        });
+
+        carousel.addEventListener('mouseleave', () => {
+            isDown = false;
+            carousel.style.cursor = 'grab';
+        });
+
+        carousel.addEventListener('mouseup', () => {
+            isDown = false;
+            carousel.style.cursor = 'grab';
+        });
+
+        carousel.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - carousel.offsetLeft;
+            const walk = (x - startX) * 2;
+            carousel.scrollLeft = scrollLeft - walk;
+        });
+    </script>
+</body>
+</html>

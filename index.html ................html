@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagar - Datos de Pago</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(180deg, #E8F4F8 0%, #B8D8E8 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .phone-frame {
+            width: 100%;
+            max-width: 375px;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(180deg, #FFE88C 0%, #FFD966 100%);
+            padding: 25px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 22px;
+            font-weight: 600;
+            color: #4A90E2;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 16px;
+            color: #5BA3D0;
+            font-weight: 500;
+        }
+
+        /* Main Content */
+        .content {
+            background: linear-gradient(180deg, #A8D5E8 0%, #B8D8E8 100%);
+            padding: 25px 20px 100px;
+            min-height: 550px;
+        }
+
+        /* Bank Selection */
+        .bank-selection {
+            margin-bottom: 25px;
+        }
+
+        .bank-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .bank-option {
+            background: white;
+            border-radius: 20px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            border: 3px solid transparent;
+            min-height: 60px;
+        }
+
+        .bank-option:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .bank-option.selected {
+            border-color: #4A90E2;
+            background: linear-gradient(135deg, #E3F2FD, #BBDEFB);
+        }
+
+        .bank-option.bcp {
+            background: #002A8D;
+        }
+
+        .bank-option.interbank {
+            background: #00B14F;
+        }
+
+        .bank-option.scotiabank {
+            background: #EC1C24;
+        }
+
+        .bank-option.bbva {
+            background: #004481;
+        }
+
+        .bank-logo {
+            font-size: 16px;
+            font-weight: 700;
+            color: white;
+            text-align: center;
+        }
+
+        .bank-option.bcp .bank-logo::before {
+            content: '>';
+            margin-right: 5px;
+            font-size: 20px;
+        }
+
+        /* Form Section */
+        .form-section {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-input {
+            background: rgba(255, 255, 255, 0.7);
+            border: 2px solid transparent;
+            border-radius: 15px;
+            padding: 14px 18px;
+            font-size: 14px;
+            color: #333;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+        }
+
+        .form-input:focus {
+            outline: none;
+            background: white;
+            border-color: #4A90E2;
+            box-shadow: 0 4px 12px rgba(74, 144, 226, 0.2);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 12px;
+        }
+
+        /* Button */
+        .btn-container {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .btn-confirm {
+            background: linear-gradient(135deg, #FFD966 0%, #FFC933 100%);
+            border: none;
+            border-radius: 25px;
+            padding: 15px 50px;
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 15px rgba(255, 201, 51, 0.4);
+            text-transform: lowercase;
+        }
+
+        .btn-confirm:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 201, 51, 0.6);
+        }
+
+        .btn-confirm:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-confirm:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, #FFE88C 0%, #FFD966 100%);
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-item {
+            background: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .nav-item:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+        }
+
+        .nav-item i {
+            font-size: 22px;
+            color: #4A90E2;
+        }
+
+        /* Contenedor principal con posición relativa */
+        .main-container {
+            position: relative;
+            min-height: 667px;
+        }
+
+        /* Validación visual */
+        .form-input.invalid {
+            border-color: #E74C3C;
+            animation: shake 0.3s ease;
+        }
+
+        .form-input.valid {
+            border-color: #2ECC71;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* Animaciones de entrada */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-group {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .form-group:nth-child(2) { animation-delay: 0.2s; }
+        .form-group:nth-child(3) { animation-delay: 0.3s; }
+        .form-group:nth-child(4) { animation-delay: 0.4s; }
+
+        /* Responsive */
+        @media (max-width: 400px) {
+            .phone-frame {
+                border-radius: 0;
+                max-width: 100%;
+            }
+
+            .header h1 {
+                font-size: 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-item {
+                width: 50px;
+                height: 50px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .phone-frame {
+                max-width: 420px;
+            }
+        }
+
+        /* Icono de tarjeta en el input */
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #4A90E2;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="main-container">
+            <!-- Header -->
+            <div class="header">
+                <h1>Pagar</h1>
+                <p>tus datos de pago</p>
+            </div>
+
+            <!-- Content -->
+            <div class="content">
+                <!-- Bank Selection -->
+                <div class="bank-selection">
+                    <div class="bank-grid">
+                        <div class="bank-option bcp" data-bank="bcp">
+                            <div class="bank-logo">&gt;BCP&lt;</div>
+                        </div>
+                        <div class="bank-option interbank" data-bank="interbank">
+                            <div class="bank-logo">⬜ Interbank</div>
+                        </div>
+                        <div class="bank-option scotiabank" data-bank="scotiabank">
+                            <div class="bank-logo">$ Scotiabank</div>
+                        </div>
+                        <div class="bank-option bbva" data-bank="bbva">
+                            <div class="bank-logo">BBVA</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Form -->
+                <form class="form-section" id="paymentForm">
+                    <div class="form-group">
+                        <label class="form-label">titular de la tarjeta</label>
+                        <div class="input-with-icon">
+                            <input 
+                                type="text" 
+                                class="form-input" 
+                                placeholder="Ej: Rosmaly Rivero"
+                                id="cardHolder"
+                                required
+                            >
+                            <i class="fas fa-user input-icon"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Número de la tarjeta</label>
+                        <div class="input-with-icon">
+                            <input 
+                                type="text" 
+                                class="form-input" 
+                                placeholder="XXXX XXXX XXXX XXXX"
+                                id="cardNumber"
+                                maxlength="19"
+                                required
+                            >
+                            <i class="fas fa-credit-card input-icon"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Fecha de vencimiento</label>
+                            <input 
+                                type="text" 
+                                class="form-input" 
+                                placeholder="MM/YY"
+                                id="expiryDate"
+                                maxlength="5"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">CVV</label>
+                            <input 
+                                type="text" 
+                                class="form-input" 
+                                placeholder="***"
+                                id="cvv"
+                                maxlength="3"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="btn-container">
+                        <button type="submit" class="btn-confirm">confirmar</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Bottom Navigation -->
+            <div class="bottom-nav">
+                <div class="nav-item">
+                    <i class="fas fa-undo"></i>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="nav-item">
+                    <i class="far fa-save"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Selección de banco
+        const bankOptions = document.querySelectorAll('.bank-option');
+        let selectedBank = null;
+
+        bankOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                bankOptions.forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedBank = this.dataset.bank;
+                console.log('Banco seleccionado:', selectedBank);
+            });
+        });
+
+        // Formateo del número de tarjeta
+        const cardNumberInput = document.getElementById('cardNumber');
+        cardNumberInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s/g, '');
+            let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+            e.target.value = formattedValue;
+            
+            // Validación básica
+            if (value.length === 16) {
+                e.target.classList.add('valid');
+                e.target.classList.remove('invalid');
+            } else if (value.length > 0) {
+                e.target.classList.remove('valid');
+            }
+        });
+
+        // Formateo de fecha de vencimiento
+        const expiryDateInput = document.getElementById('expiryDate');
+        expiryDateInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.slice(0, 2) + '/' + value.slice(2, 4);
+            }
+            e.target.value = value;
+            
+            // Validación básica
+            if (value.length === 5) {
+                const [month, year] = value.split('/');
+                if (parseInt(month) >= 1 && parseInt(month) <= 12) {
+                    e.target.classList.add('valid');
+                    e.target.classList.remove('invalid');
+                } else {
+                    e.target.classList.add('invalid');
+                    e.target.classList.remove('valid');
+                }
+            }
+        });
+
+        // Validación del CVV
+        const cvvInput = document.getElementById('cvv');
+        cvvInput.addEventListener('input', function(e) {
+            e.target.value = e.target.value.replace(/\D/g, '');
+            
+            if (e.target.value.length === 3) {
+                e.target.classList.add('valid');
+                e.target.classList.remove('invalid');
+            }
+        });
+
+        // Validación del titular
+        const cardHolderInput = document.getElementById('cardHolder');
+        cardHolderInput.addEventListener('input', function(e) {
+            e.target.value = e.target.value.toUpperCase();
+            
+            if (e.target.value.length >= 3) {
+                e.target.classList.add('valid');
+                e.target.classList.remove('invalid');
+            }
+        });
+
+        // Manejo del formulario
+        const paymentForm = document.getElementById('paymentForm');
+        const confirmBtn = document.querySelector('.btn-confirm');
+
+        paymentForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validación completa
+            const cardHolder = cardHolderInput.value.trim();
+            const cardNumber = cardNumberInput.value.replace(/\s/g, '');
+            const expiryDate = expiryDateInput.value;
+            const cvv = cvvInput.value;
+            
+            let isValid = true;
+            
+            if (cardHolder.length < 3) {
+                cardHolderInput.classList.add('invalid');
+                isValid = false;
+            }
+            
+            if (cardNumber.length !== 16) {
+                cardNumberInput.classList.add('invalid');
+                isValid = false;
+            }
+            
+            if (expiryDate.length !== 5) {
+                expiryDateInput.classList.add('invalid');
+                isValid = false;
+            }
+            
+            if (cvv.length !== 3) {
+                cvvInput.classList.add('invalid');
+                isValid = false;
+            }
+            
+            if (!selectedBank) {
+                alert('Por favor selecciona un banco');
+                isValid = false;
+            }
+            
+            if (isValid) {
+                confirmBtn.disabled = true;
+                confirmBtn.textContent = 'procesando...';
+                
+                // Simulación de proceso de pago
+                setTimeout(() => {
+                    alert('✅ Pago procesado exitosamente\n\n' +
+                          'Banco: ' + selectedBank.toUpperCase() + '\n' +
+                          'Titular: ' + cardHolder + '\n' +
+                          'Tarjeta: **** **** **** ' + cardNumber.slice(-4));
+                    
+                    confirmBtn.disabled = false;
+                    confirmBtn.textContent = 'confirmar';
+                    paymentForm.reset();
+                    bankOptions.forEach(opt => opt.classList.remove('selected'));
+                    selectedBank = null;
+                }, 2000);
+            }
+        });
+
+        // Navegación inferior
+        const navItems = document.querySelectorAll('.nav-item');
+        navItems.forEach((item, index) => {
+            item.addEventListener('click', function() {
+                if (index === 0) {
+                    // Volver
+                    if (confirm('¿Deseas cancelar el pago?')) {
+                        paymentForm.reset();
+                        bankOptions.forEach(opt => opt.classList.remove('selected'));
+                    }
+                } else if (index === 1) {
+                    // Calendario (historial)
+                    console.log('Ver historial de pagos');
+                } else if (index === 2) {
+                    // Guardar tarjeta
+                    console.log('Guardar datos de tarjeta');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

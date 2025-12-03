@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paquetes con Alojamiento</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(180deg, #FFE5A0 0%, #FFB6C1 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .phone-frame {
+            width: 100%;
+            max-width: 375px;
+            background: linear-gradient(180deg, #FFE5A0 0%, #FFD4A0 50%, #FFB6C1 100%);
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            padding: 30px 20px 90px;
+            min-height: 667px;
+            position: relative;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 26px;
+            font-weight: 600;
+            background: linear-gradient(135deg, #4A90E2, #7B68EE);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Package Cards */
+        .packages {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .package-card {
+            background: linear-gradient(135deg, #4DD0E1 0%, #26C6DA 100%);
+            border-radius: 25px;
+            padding: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .package-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .package-image {
+            width: 100%;
+            height: 180px;
+            border-radius: 20px;
+            object-fit: cover;
+            margin-bottom: 12px;
+        }
+
+        .bookmark-icon {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .bookmark-icon:hover {
+            transform: scale(1.1);
+            background: #FFE5A0;
+        }
+
+        .bookmark-icon i {
+            color: #E91E63;
+            font-size: 16px;
+        }
+
+        .package-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #FFF9E6, #FFFAED);
+            padding: 12px 15px;
+            border-radius: 15px;
+        }
+
+        .duration {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .duration i {
+            color: #4A90E2;
+        }
+
+        .price {
+            font-size: 18px;
+            font-weight: 700;
+            color: #E91E63;
+            background: white;
+            padding: 8px 15px;
+            border-radius: 12px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, rgba(255, 229, 160, 0.95), rgba(255, 182, 193, 0.95));
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-radius: 30px 30px 0 0;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-item {
+            background: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, #4A90E2, #7B68EE);
+        }
+
+        .nav-item i {
+            font-size: 20px;
+            color: #4A90E2;
+        }
+
+        .nav-item.active i {
+            color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 400px) {
+            .phone-frame {
+                border-radius: 0;
+                max-width: 100%;
+            }
+
+            .container {
+                padding: 20px 15px 80px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .package-image {
+                height: 150px;
+            }
+
+            .nav-item {
+                width: 50px;
+                height: 50px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .phone-frame {
+                max-width: 420px;
+            }
+        }
+
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .package-card {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .package-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .package-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .package-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="container">
+            <div class="header">
+                <h1>Paquetes con Alojamiento</h1>
+            </div>
+
+            <div class="packages">
+                <!-- Package 1 -->
+                <div class="package-card">
+                    <img src="https://images.unsplash.com/photo-1602002418082-a4443e081dd1?w=600&h=400&fit=crop" alt="Paquete Paracas" class="package-image">
+                    <div class="bookmark-icon">
+                        <i class="fas fa-bookmark"></i>
+                    </div>
+                    <div class="package-info">
+                        <div class="duration">
+                            <i class="far fa-clock"></i>
+                            <span>Paracas 2 dias 1 noche</span>
+                        </div>
+                        <div class="price">$ 140.00</div>
+                    </div>
+                </div>
+
+                <!-- Package 2 -->
+                <div class="package-card">
+                    <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600&h=400&fit=crop" alt="Paquete Máncora" class="package-image">
+                    <div class="bookmark-icon">
+                        <i class="fas fa-bookmark"></i>
+                    </div>
+                    <div class="package-info">
+                        <div class="duration">
+                            <i class="far fa-clock"></i>
+                            <span>Máncora - 3 to 4 días 3 noches de verano</span>
+                        </div>
+                        <div class="price">$ 180.00</div>
+                    </div>
+                </div>
+
+                <!-- Package 3 -->
+                <div class="package-card">
+                    <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=600&h=400&fit=crop" alt="Paquete Paracas" class="package-image">
+                    <div class="bookmark-icon">
+                        <i class="fas fa-bookmark"></i>
+                    </div>
+                    <div class="package-info">
+                        <div class="duration">
+                            <i class="far fa-clock"></i>
+                            <span>Paracas 2 dias 1 noche</span>
+                        </div>
+                        <div class="price">$ 180.00</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Navigation -->
+            <div class="bottom-nav">
+                <div class="nav-item active">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Interactividad de navegación
+        const navItems = document.querySelectorAll('.nav-item');
+        
+        navItems.forEach(item => {
+            item.addEventListener('click', function() {
+                navItems.forEach(nav => nav.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Interactividad de bookmarks
+        const bookmarks = document.querySelectorAll('.bookmark-icon');
+        
+        bookmarks.forEach(bookmark => {
+            bookmark.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const icon = this.querySelector('i');
+                
+                if (icon.classList.contains('fas')) {
+                    icon.classList.remove('fas');
+                    icon.classList.add('far');
+                } else {
+                    icon.classList.remove('far');
+                    icon.classList.add('fas');
+                }
+            });
+        });
+
+        // Animación al hacer clic en las tarjetas
+        const cards = document.querySelectorAll('.package-card');
+        
+        cards.forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            });
+        });
+    </script>
+</body>
+</html>
